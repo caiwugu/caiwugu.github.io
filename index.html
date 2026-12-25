@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>顾才武 · Caiwu Gu | 数学研究与写作</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(1100px,89%);background:#faf9f4;color:#162e36;font:16px/1.85 system-ui,sans-serif}header,footer,nav,figcaption,summary{display:flex;align-items:center;justify-content:space-between;gap:20px}header,footer{padding:22px 0;border-bottom:1px solid #bdcbc7}a{color:inherit;text-decoration:none}a:hover,summary:hover{color:#b34222}header b{font:italic bold 26px Georgia}nav,footer,figcaption{font-size:14px}article{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:6%;padding:60px 0}small,i{font:13px monospace;letter-spacing:1.6px;color:#ac4628}h1,h2,strong{font-family:Georgia,SimSun,serif}h1{font-size:clamp(50px,6vw,84px);line-height:1.15;margin:23px 0}h1 span{display:block;font:italic .58em Georgia;color:#176962;margin-top:12px}p{max-width:46em;color:#43565b}figure{margin:0;background:#e7efea;border-radius:5px;padding:5%}svg{width:100%;display:block}input{accent-color:#b84a27;width:40%}section{padding:26px 0 42px;border-top:1px solid #153f42}h2{font-size:29px;margin:0 0 20px}details{border-top:1px solid #ccd4cf}summary{list-style:none;cursor:pointer;padding:21px 0}summary::-webkit-details-marker{display:none}summary:after{content:'＋';color:#176962;font-size:21px}details[open] summary:after{content:'−'}strong{flex:1;font-size:20px;line-height:1.5;overflow-wrap:anywhere}details p{margin:0 0 25px 38px}footer{border-top:1px solid #bdcbc7} @media(max-width:740px){article{display:block;padding:36px 0}figure{margin-top:30px}nav,summary{gap:12px}strong{font-size:17px}details p{margin-left:0}figcaption{gap:5px}}
+</style>
+<header id="top"><b>CG.</b><nav><a href="#research">数学研究</a><a href="#writing">写作与科普</a></nav></header>
+<main><article><div><small>MATHEMATICS / SHANGHAI</small>
+<h1>顾才武<span>Caiwu Gu</span></h1>
+<p>我在上海科技大学数学科学研究所攻读硕士，研究有限群表示与数论。我也用 AI 探索证明思路，尤其关注如何找出推理中遗漏的条件。</p>
+<p>上海科技大学是国家“双一流”建设高校，由中国科学院与上海市人民政府共同举办和建设。</p>
+<a href="#research">查看研究问题 ↓</a></div>
+<figure><svg viewBox="-180 -180 360 360" role="img" aria-label="将圆周上编号为 k 的点与编号为 mk 模 101 的点相连"></svg>
+<figcaption><label for="m">模乘图 · m = <output>2</output></label><input id="m" type="range" min="2" max="20" value="2"></figcaption>
+<center>k ↦ mk (mod 101)</center></figure></article>
+<section id="research"><h2>数学研究</h2>
+<details open><summary><i>01</i><strong>有限域上 GL₂ 的 Bessel 函数</strong></summary>
+<p>将一个函数沿有限域的加法群平移，什么时候不同平移量给出的函数两两正交？我从尖点表示对应的 Bessel 函数出发，用有限 Fourier 变换把这个问题转化为频谱的模是否恒定，再考察中心特征标带来的限制。</p></details>
+<details><summary><i>02</i><strong>分块上单位三角群的不可约表示</strong></summary><p>固定对角块的大小，复不可约表示的维数最大能有多大？我关心如何构造达到上界的表示，以及如何利用特征标区分和计数这些表示。</p></details>
+<details><summary><i>03</i><strong>Jeśmanowicz 猜想与 AI 辅助证明</strong></summary><p>给定本原勾股数 (a, b, c)，方程 aˣ + bʸ = cᶻ 是否只有正整数解 (2, 2, 2)？我尝试用 AI 生成证明草稿。草稿尚未完成逐步核验，结论仍待确认。</p></details></section>
+<section id="writing"><h2>写作与科普</h2>
+<details><summary><i>01</i><strong>算术张量几何导论</strong></summary><p>面向学过数学分析、线性代数和抽象代数的读者。我在这份教材草稿里用具体例子串起凸几何、信息论和算术高度，并追溯重要定义最初想解决的问题。AI 参与了编写，内容仍在校订。</p></details>
+<details><summary><i>02</i><strong>当 AI 开始证明数学猜想</strong></summary><p>一场为中学生设计的讲座。从 π + e 是否为无理数谈起，一起辨别数值实验、猜想和严格证明之间的差别，再看如何追问 AI 给出的每一步推理。</p></details></section></main>
+<footer>© Caiwu Gu <a id="profile" hidden>GitHub ↗</a><a href="#top">回到顶部 ↑</a></footer>
+<script>
+const slider=document.querySelector('input'),svg=document.querySelector('svg');
+function draw(){
+ const m=Number(slider.value),point=k=>[160*Math.cos(k*2*Math.PI/101),160*Math.sin(k*2*Math.PI/101)].join(',');
+ document.querySelector('output').value=m;
+ svg.innerHTML='<circle r="160" fill="none" stroke="#176962"/>'+Array.from({length:101},(_,k)=>'<path d="M'+point(k)+' L'+point(k*m%101)+'" stroke="'+(k%8?'#14655f':'#bd4925')+'" stroke-opacity=".72" stroke-width=".85"/>').join('');
+}
+slider.oninput=draw;draw();
+const account=location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i);
+if(account){const link=document.querySelector('#profile');link.href='https://github.com/'+account[1];link.hidden=false}
+</script></html>
