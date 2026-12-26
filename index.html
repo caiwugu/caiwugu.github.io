@@ -1,34 +1,232 @@
 <!doctype html>
-<html lang="zh-CN"><meta charset="utf-8">
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="顾才武的数学研究、教材与开源项目。下载线性代数讲义、算术张量几何导论、数学研究与论文写作 Skill 和云南师范大学本科、研究生论文模板。"><title>顾才武 · Caiwu Gu | 数学研究与写作</title>
+<title>顾才武 · Caiwu Gu | 数学研究与写作</title>
+<meta name="description" content="顾才武，上海科技大学基础数学硕士研究生。有限群表示与数论预印本、数学教材、AI 研究工具和 LaTeX 论文模板。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20color%3D%22%232654bf%22%20class%3D%22sigil%22%20aria-hidden%3D%22true%22%20viewBox%3D%22-24%20-24%2048%2048%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%221.65%22%3E%3Cellipse%20rx%3D%229%22%20ry%3D%2221%22%20transform%3D%22rotate(0)%22%2F%3E%3Cellipse%20rx%3D%229%22%20ry%3D%2221%22%20transform%3D%22rotate(20)%22%2F%3E%3Cellipse%20rx%3D%229%22%20ry%3D%2221%22%20transform%3D%22rotate(40)%22%2F%3E%3Cellipse%20rx%3D%229%22%20ry%3D%2221%22%20transform%3D%22rotate(60)%22%2F%3E%3Cellipse%20rx%3D%229%22%20ry%3D%2221%22%20transform%3D%22rotate(80)%22%2F%3E%3Cellipse%20rx%3D%229%22%20ry%3D%2221%22%20transform%3D%22rotate(100)%22%2F%3E%3Cellipse%20rx%3D%229%22%20ry%3D%2221%22%20transform%3D%22rotate(120)%22%2F%3E%3Cellipse%20rx%3D%229%22%20ry%3D%2221%22%20transform%3D%22rotate(140)%22%2F%3E%3Cellipse%20rx%3D%229%22%20ry%3D%2221%22%20transform%3D%22rotate(160)%22%2F%3E%3C%2Fsvg%3E">
+<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch{}</script>
 <style>
-*{box-sizing:border-box}body{margin:auto;width:min(1100px,89%);background:#faf9f4;color:#162e36;font:16px/1.85 system-ui,sans-serif}header,footer,nav,figcaption,summary{display:flex;align-items:center;justify-content:space-between;gap:20px}header,footer{padding:22px 0;border-bottom:1px solid #bdcbc7}a{color:inherit;text-decoration:none}a:hover,summary:hover{color:#b34222}header b{font:italic bold 26px Georgia}nav,footer,figcaption{font-size:14px}article{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:6%;padding:60px 0}small,i{font:13px monospace;letter-spacing:1.6px;color:#ac4628}h1,h2,strong{font-family:Georgia,SimSun,serif}h1{font-size:clamp(50px,6vw,84px);line-height:1.15;margin:23px 0}h1 span{display:block;font:italic .58em Georgia;color:#176962;margin-top:12px}p{max-width:46em;color:#43565b}figure{margin:0;background:#e7efea;border-radius:5px;padding:5%}svg{width:100%;display:block}input{accent-color:#b84a27;width:40%}section{padding:26px 0 42px;border-top:1px solid #153f42}h2{font-size:29px;margin:0 0 20px}details{border-top:1px solid #ccd4cf}summary{list-style:none;cursor:pointer;padding:21px 0}summary::-webkit-details-marker{display:none}summary:after{content:'＋';color:#176962;font-size:21px}details[open] summary:after{content:'−'}strong{flex:1;font-size:20px;line-height:1.5;overflow-wrap:anywhere}details p{margin:0 0 25px 38px}footer{border-top:1px solid #bdcbc7} @media(max-width:740px){article{display:block;padding:36px 0}figure{margin-top:30px}nav,summary{gap:12px}strong{font-size:17px}details p{margin-left:0}figcaption{gap:5px}}
+:root{--bg:#fff;--ink:#122744;--text:#40526a;--muted:#637389;--line:#dce4f0;--soft:#f5f8fd;--blue:#2458bb;--wash:#e9f2ff;--sky:#f9fbff;--accent:#3865b2;--serif:Georgia,"Times New Roman","Songti SC","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;--nav:74px;color-scheme:light}
+:root[data-theme=dark]{--bg:#101b2a;--ink:#eff5ff;--text:#c2d2e8;--muted:#98acc8;--line:#293d57;--soft:#17273b;--blue:#91baff;--wash:#1e3557;--sky:#111d2e;--accent:#98bbfa;color-scheme:dark}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,dl,dd,ul{margin:0}body{background:var(--bg);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nav)}
+a{color:inherit;text-decoration:none}a:hover,button:hover{color:var(--blue)}
+button{cursor:pointer;border:none;background:none;color:inherit;padding:0;font:inherit}
+button,a{touch-action:manipulation;transition:color .18s,background .18s,border-color .18s,transform .18s}
+:focus-visible{outline:3px solid var(--blue);outline-offset:4px}::selection{background:#bad3ff;color:#122744}
+.skip{position:absolute;left:-9999px}.skip:focus{left:10px;top:8px;padding:10px;background:var(--bg);z-index:40}
+.wrap{width:min(1100px,86%);margin:auto}
+.icon{width:19px;height:19px;flex:none;stroke:currentColor;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round;fill:none}
+.git{fill:currentColor;stroke:none}.arrow{width:15px;height:15px}
+header{position:sticky;top:0;background:var(--bg);z-index:20;box-shadow:0 1px var(--line)}
+.bar,nav,.tools,.brand,.actions,.head,.hero .affil,.meta,.links,.filter,footer .wrap,footer .wrap>div{display:flex;align-items:center}
+.bar{height:var(--nav);justify-content:space-between;gap:25px}
+.brand{gap:11px;font:700 24px/1 Georgia,serif;letter-spacing:-.9px;white-space:nowrap}
+.sigil{color:var(--blue);width:39px;height:39px}
+nav{height:100%;gap:clamp(18px,2.65vw,42px);font-size:15px}
+nav a{display:grid;align-items:center;height:100%;color:var(--text);position:relative;white-space:nowrap}
+nav a[aria-current]{font-weight:600;color:var(--blue)}
+nav a[aria-current]:after{content:"";position:absolute;bottom:0;height:2px;background:var(--blue);left:0;right:0}
+.gh,.actions a,.out,.pdf,#theme,#print,footer a,.links a{display:inline-flex;align-items:center;gap:7px}
+.gh{font:600 15px system-ui}.tools{gap:18px}
+#theme{width:38px;height:38px;border-radius:50%;justify-content:center;background:var(--soft);border:1px solid var(--line)}
+#theme:hover,.secondary:hover,.pdf:hover{border-color:var(--blue);background:var(--wash)}
+#menu,.sun,[data-theme=dark] .moon{display:none}[data-theme=dark] .sun{display:block}
+.hero{overflow:hidden;position:relative;background:linear-gradient(104deg,var(--sky) 12%,var(--wash) 92%);border-bottom:1px solid var(--line)}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at center,#82a4de 0.85px,transparent 1px) 50% 50% / 22px 22px;opacity:.36;mask-image:linear-gradient(90deg,transparent 38%,#000 95%)}
+.waves{position:absolute;width:max(74%,870px);height:100%;right:-5%;bottom:0;color:#78a3ec;opacity:.68;pointer-events:none}
+.intro{position:relative;display:grid;grid-template-columns:61% 39%;align-items:center;min-height:clamp(435px,34vw,495px);padding:58px 0}
+.affil{font-size:15px;font-weight:600;color:var(--blue);gap:10px;letter-spacing:.6px}
+.affil i,.meta i{height:4px;width:4px;background:currentColor;border-radius:50%;opacity:.58}
+.school{width:21px;height:21px}
+h1{font:700 clamp(58px,5.5vw,80px)/1.18 var(--serif);letter-spacing:.04em;margin:18px 0 20px}
+h1 span{font:italic 400 .63em/1.1 Georgia,"Times New Roman",serif;color:var(--accent);white-space:nowrap;letter-spacing:-.04em;margin-left:.08em}
+p{color:var(--text)}.copy p{font-size:clamp(16px,1.25vw,18px);line-height:1.95}
+.actions{gap:16px;margin-top:30px}.actions a{font-size:15px;font-weight:600;padding:0 22px;border:1px solid var(--line);border-radius:9px;height:47px;justify-content:center}
+.actions .primary{background:#2458bd;color:white;border-color:#2458bd;box-shadow:0 4px 10px #234f9620;gap:17px}
+.primary:hover{background:#17479e;transform:translateY(-2px)}
+.secondary{background:var(--bg)}.secondary .hex{color:var(--blue);margin-right:2px}
+.portrait{position:relative;width:clamp(216px,20vw,268px);aspect-ratio:1;justify-self:center;border:7px solid var(--bg);border-radius:50%;box-shadow:0 14px 40px #21488126,0 0 0 1px #6082b326}
+.portrait img{display:block;object-fit:cover;object-position:50% 8%;width:100%;height:100%;border-radius:50%}
+.ring,.ring:after{position:absolute;inset:-12%;border:1px solid #698dd86b;border-radius:50%;pointer-events:none}
+.ring:after{content:"";inset:-6%;border-style:dashed;border-color:#7799d155}
+.ring:before{content:"";position:absolute;top:9%;left:20%;height:9px;width:9px;border-radius:50%;background:#4776c8;box-shadow:0 0 0 6px #628dee26}
+section.wrap{padding:58px 0 18px}
+.head{justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:26px}
+h2{font:700 32px/1.4 var(--serif);letter-spacing:.04em;display:flex;align-items:baseline;gap:17px}
+h2 em{color:var(--muted);font:italic 23px/1.1 Georgia,serif;letter-spacing:-.03em}
+.out,#print{font-size:14px;color:var(--blue);font-weight:500}
+.out:hover,.links a:hover,#print:hover{text-decoration:underline;text-underline-offset:5px}
+.paper{display:grid;grid-template-columns:150px 1fr 96px;align-items:center;gap:32px;padding:25px 0;border-bottom:1px solid var(--line)}
+.paper:first-of-type{border-top:1px solid var(--line)}
+.plate{width:100%;display:block;background:#eef4ff;border-radius:12px;color:#325ec0}
+.plate1{background:#e8f6f3;color:#187775}.plate2{background:#f5f1ff;color:#7559b0}
+[data-theme=dark] .plate{filter:invert(1) hue-rotate(180deg) brightness(1.28)}
+.meta,small{font-size:13px;letter-spacing:.03em;line-height:1.5;font-weight:500;color:var(--muted)}
+.meta{gap:11px}.meta span,small{color:var(--blue);font-weight:600}
+h3,strong{font-size:20px;font-weight:650;line-height:1.5;overflow-wrap:anywhere}
+.paper h3{margin:6px 0}
+.paper p,.piece p,.bioRows p,#repos p{font-size:15px;line-height:1.82}
+.paperlinks{display:flex;flex-direction:column;align-items:center;gap:10px}
+.pdf{font:600 14px/1 system-ui;justify-content:center;border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:10px 15px}.pdf .doc{width:17px;height:17px}
+.filter{gap:8px;margin-bottom:24px;flex-wrap:wrap}
+.filter button{border-radius:7px;border:1px solid var(--line);font-size:14px;padding:6px 16px;color:var(--text)}
+.filter button:hover{color:var(--blue);background:var(--soft)}
+.filter button[aria-pressed=true]{color:var(--bg);background:var(--ink);border-color:var(--ink)}
+.pieces,#repos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.piece,#repos a{padding:27px;border:1px solid var(--line);border-radius:14px;display:flex;gap:21px;transition:box-shadow .25s,border-color .25s;min-width:0}
+.piece:hover,#repos a:hover{border-color:#7298da;box-shadow:0 9px 22px #1f4a9210}
+.descr{display:flex;flex-direction:column;align-items:start;flex:1}
+.descr h3{margin:9px 0}.descr p{margin-bottom:20px}
+.links{gap:8px 17px;flex-wrap:wrap;font-size:14px;margin-top:auto;font-weight:600;color:var(--blue)}
+.links .icon{width:14px;height:14px}.links a{gap:4px}
+.bookbox{align-self:center;width:112px;flex-shrink:0;perspective:600px}
+.book{width:100%;aspect-ratio: .71;color:#fff;background:linear-gradient(90deg,#1d3659,#4c77ba 5%,#1e437a 9%,#2c5fa4 100%);position:relative;box-shadow:3px 4px 0 -1px #b5c8e6,4px 5px 0 -1px #264675,4px 9px 14px #0f295935;transform:rotate(-5deg) rotateY(9deg);padding:14% 0 0 17%;border-radius:1px 4px 4px 1px;font:15px/1.4 var(--serif);transition:transform .28s}
+.piece:hover .book{transform:rotate(0deg)}
+.book span{position:absolute;bottom:6%;left:18%;font-size:8px;letter-spacing:2px}
+.book svg{width:65%;display:block;position:absolute;right:4%;bottom:9%;opacity:.63}
+.item1 .book{background:linear-gradient(90deg,#102f33,#579292 5%,#204e51 9%,#2c7676);box-shadow:3px 4px 0 -1px #c1dcd4,4px 5px 0 -1px #325458,4px 9px 14px #0f295930}
+#extra h3{margin:30px 0 12px}#repos a{display:block}#repos span{color:var(--muted);font-size:13px}
+[hidden]{display:none!important}
+.bioRows>div{display:grid;grid-template-columns:24% 1fr;gap:30px;border-top:1px solid var(--line);padding:22px 0}
+.bioRows time{font-variant-numeric:tabular-nums;color:var(--blue);font-weight:550;font-size:15px}
+.bioRows strong{font-size:18px}.bioRows p{margin-top:6px}
+.honors{display:grid;grid-template-columns:1.4fr 1fr;gap:25px;align-items:start}
+.honors>div{background:var(--soft);padding:28px 32px;border-radius:14px}
+.honors h3{margin-bottom:16px}
+.honors dt{font-weight:600;margin:15px 0 5px}
+.honors dd,.honors li{color:var(--text);line-height:2;font-size:15px}
+.honors b{color:var(--blue);font-weight:600;white-space:nowrap}
+.honors ul{padding:0;list-style:none}
+.honors li{padding:10px 0;border-top:1px solid var(--line)}
+footer{border-top:1px solid var(--line);margin-top:56px}
+footer .wrap{padding:32px 0;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer .wrap>div{gap:22px;font-size:14px}footer .brand{font-size:19px}footer .sigil{width:30px}
+#projects:has(.filter button:not(:first-child)[aria-pressed=true]) #extra{display:none}
+#repos p{overflow-wrap:anywhere}
+@media(max-width:1100px){
+ .wrap{width:90%}.bar{gap:16px}.brand{font-size:21px;gap:8px}.tools{gap:12px}
+ nav{gap:2vw;font-size:14px}.waves{width:78%;right:-7%}
+ .intro{grid-template-columns:63% 37%;min-height:405px;padding:52px 0}
+ .paper{grid-template-columns:130px 1fr 90px;gap:24px}
+ .piece{padding:22px;gap:18px}.bookbox{width:88px}.book{font-size:12px}
+ .links{gap:8px 14px}.descr h3{font-size:18px}
+}
+@media(max-width:900px){
+ .gh .arrow{display:none}.sigil{width:33px}.wide{display:none}
+ .intro{grid-template-columns:60% 40%}.copy p{max-width:26em}
+ h1{font-size:52px}.portrait{width:200px}.paper{grid-template-columns:114px 1fr 82px;gap:20px}
+ .pieces,#repos{gap:14px}.piece{padding:18px}.bookbox{width:78px}.book{font-size:11px}
+ .honors{gap:16px;grid-template-columns:1.25fr 1fr}.honors>div{padding:22px}
+}
+@media(max-width:800px){
+ :root{--nav:64px}.tools{gap:16px}.gh{font-size:14px}.brand{font-size:21px}
+ .js #menu{display:grid;place-items:center;width:32px;height:42px}.menu{width:24px;height:24px}
+ #theme{width:36px;height:36px}
+ nav{position:absolute;top:100%;left:0;right:0;height:auto;justify-content:space-evenly;padding:0 8px;background:var(--bg);box-shadow:0 1px var(--line),0 10px 22px #1227440d;gap:0}
+ .js nav:not(.open){display:none}nav a{min-height:48px;font-size:14px}
+ .intro{min-height:365px;padding:43px 0}.affil{font-size:14px;gap:7px}
+ h1{font-size:48px;margin:12px 0 16px}.actions{margin-top:22px;gap:12px}.actions a{padding:0 16px;font-size:14px}
+ .portrait{width:25vw;border-width:5px}.waves{opacity:.55}
+ section.wrap{padding:42px 0 8px}.head{margin-bottom:20px}h2{font-size:28px;gap:12px}h2 em{font-size:21px}
+ .paper{grid-template-columns:110px 1fr;gap:12px 20px;padding:22px 0}
+ .paperlinks{grid-column:2;flex-direction:row;gap:20px}.pdf{padding:9px 13px}
+ .pieces,#repos,.honors{grid-template-columns:1fr}.piece{padding:24px;gap:25px}.bookbox{width:100px}.book{font-size:14px}
+ .bioRows>div{grid-template-columns:1fr;gap:5px;padding:18px 0}
+ .honors>div{padding:22px 25px}
+}
+@media(max-width:670px){
+ .intro{grid-template-columns:minmax(0,1fr) auto;gap:0 16px;padding:38px 0 35px;min-height:0}
+ .copy{display:contents}.copy p,.actions{grid-column:1/-1}
+ .portrait{grid-column:2;grid-row:1/3;width:clamp(90px,24vw,135px);margin-right:4vw;border-width:4px}
+ .ring:before{height:6px;width:6px;box-shadow:0 0 0 4px #628dee26}
+ .waves{width:91%;right:-19%;height:62%;top:1%;opacity:.45}
+ .intro .affil{line-height:1.5;font-size:13px;letter-spacing:0;gap:6px;align-self:end}
+ h1{align-self:start;font-size:clamp(39px,8.5vw,50px);margin:10px 0 0}
+ h1 span{display:block;margin:4px 0 0;font-size:26px}
+ .copy p{font-size:15px;line-height:1.85;max-width:none;margin-top:22px;text-wrap:balance}
+ .actions a{height:44px}.actions{margin-top:20px}
+ .paper{grid-template-columns:78px minmax(0,1fr);gap:7px 14px}
+ .paper>div:nth-child(2){display:contents}.plate{grid-row:1/3;aspect-ratio:1}
+ .meta{gap:7px;font-size:12px;align-self:end;letter-spacing:0}
+ .paper h3{font-size:18px;align-self:start;margin:0;line-height:1.45}
+ .paper p,.paperlinks{grid-column:1/-1;margin-top:6px}
+ .paperlinks{gap:24px}.pdf{font-size:13px}
+ .filter{gap:7px;margin-bottom:18px}.filter button{font-size:13px;padding:7px 12px}
+ .head{gap:8px;margin-bottom:18px}h2{font-size:26px;gap:10px}h2 em{font-size:19px}
+ .piece{padding:20px;gap:18px}.bookbox{width:80px}.book{font-size:11px}
+ .descr h3{margin:6px 0}.descr p{margin-bottom:14px}.links{gap:7px 15px}
+ .bioRows strong,.honors h3{font-size:17px}.honors>div{padding:18px}
+ .honors h3{margin-bottom:10px}.honors dd,.honors li{font-size:14px}
+ footer{margin-top:34px}footer .wrap{padding:22px 0}
+}
+@media(max-width:480px){
+ .affil .school,.gh .arrow{display:none}.tools{gap:12px}
+ .bar{gap:8px}.out,#print{font-size:13px;gap:4px}#cv h2 em{font-size:17px}
+ .actions{display:grid;grid-template-columns:1fr 1.16fr;gap:10px}
+ .actions a{padding:0 5px;gap:5px}.actions .primary{gap:10px}
+ .filter{justify-content:space-between;gap:5px}.filter button{flex:1 0 auto;padding:7px 6px}
+ .piece:has(.bookbox){display:grid;grid-template-columns:auto 1fr;gap:4px 16px}
+ .piece:has(.bookbox) .descr{display:contents}
+ .bookbox{grid-row:1/3;width:54px;margin:1px 3px 7px 0}.book{font-size:7px}.book span{display:none}
+ .piece:has(.bookbox) small{align-self:end}.piece:has(.bookbox) h3{align-self:start;margin-top:0}
+ .piece:has(.bookbox) p,.piece:has(.bookbox) .links{grid-column:1/-1}
+ .piece p{font-size:14px}.piece .links{font-size:13px}
+ .paper{grid-template-columns:69px minmax(0,1fr);column-gap:12px}.paper h3{font-size:17px}
+}
+@media(max-width:374px){
+ .gh{font-size:0;gap:0}.portrait{width:23vw}.intro{column-gap:6px}
+ .intro .affil{font-size:12px;gap:4px}.tools{gap:12px}.actions a{font-size:13px}
+ h2{font-size:24px;gap:8px}h2 em,#cv h2 em{font-size:16px}.filter button{font-size:12px;padding:7px 4px}
+ .meta{font-size:11px;gap:5px}nav a{font-size:13px}.piece{padding:16px}
+ .paper{grid-template-columns:56px minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}*{transition:none!important}
+}
+@page{size:A4;margin:14mm 16mm}
+@media print{
+ :root,:root[data-theme]{--bg:white;--text:#242c39;--ink:#102343;--blue:#244776;--accent:#244776;--muted:#465267;--soft:white;--line:#cad3db;color-scheme:light}
+ header,footer,.skip,.waves,.ring,.hero:before,.actions,.paperlinks,.plate,.head .out,#projects,#print,.icon{display:none!important}
+ .wrap{width:100%}.hero{background:white}.intro{display:flex;justify-content:space-between;padding:0 0 12px;min-height:0}
+ .copy{display:block}.portrait{width:90px;margin:0;border:none;box-shadow:none}.copy p{margin:0;font-size:10pt;line-height:1.55;max-width:none}.wide{display:block}
+ h1{font-size:26pt;margin:6px 0}h1 span{display:inline;font-size:17pt}
+ section.wrap{padding:14px 0 0}.head{margin:0 0 6px}h2{font-size:15pt}h2 em{font-size:13pt}
+ .paper,.bioRows>div{display:block;break-inside:avoid;padding:6px 0}
+ .copy:after{content:"caiwugu.github.io";color:var(--blue);font:9pt Georgia,serif}.meta{font-size:8pt;float:right}.paper h3,.honors h3,.bioRows strong{font-size:11pt;line-height:1.45;margin:0}
+ .paper p,.bioRows p,.honors li,.honors dd,.honors dt{font-size:9pt;line-height:1.4;margin:1px 0}
+ .bioRows time{float:right;font-size:9pt}.honors{grid-template-columns:1.6fr 1fr;border-top:1px solid var(--line);gap:24px}
+ .honors>div{padding:7px 0;break-inside:avoid}.honors li{padding:3px 0}.honors h3{margin-bottom:5px}
+}
 
-body{background:#fafbf9;width:min(1060px,90%)}header b,h1 span,.row a,.lab a,#repos a{color:#185690}small,i{color:#285e95}article{grid-template-columns:1.65fr 1fr;gap:8%;padding:54px 0}h1{font-size:clamp(44px,6vw,74px)}h1 span{display:inline-block;font-size:.52em;margin-left:20px}.photo{width:min(100%,290px);height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 10%;justify-self:center;border-radius:48% 48% 12px 12px;box-shadow:10px 10px #deebfa}.school{font-size:14px;margin-bottom:24px}.cta{background:#163e68;color:white;padding:11px 21px;border-radius:7px;display:inline-block}.cta:hover{background:#285e95;color:white}.row{display:flex;align-items:baseline;justify-content:space-between}h3{font-size:22px;margin:18px 0 10px}#repos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:15px}#repos a{background:white;border:1px solid #ccd7df;padding:18px;border-radius:10px;overflow-wrap:anywhere}#repos a:hover{border-color:#185690}#repos p{margin:6px 0;font-size:15px}#repos span{display:block;font-size:13px;color:#586471}section{scroll-margin-top:15px}
-@media(max-width:740px){article{display:flex;flex-direction:column-reverse;align-items:start;gap:22px;padding:28px 0}.photo{width:126px;border-radius:16px}nav{gap:13px}h1 span{margin-left:12px}.row a{font-size:14px}figure{margin:0 auto;max-width:320px}}
-
-.pieces{display:grid;grid-template-columns:1fr 1fr;gap:18px}.piece{border:1px solid #d6dedf;border-radius:15px;padding:28px;background:white;display:flex;flex-direction:column}.piece h3{margin:12px 0 0;font-size:23px;line-height:1.45}.piece p{margin:12px 0 22px}.links{margin-top:auto;display:flex;gap:12px 24px;flex-wrap:wrap;font-size:15px;color:#19558b;font-weight:600}.links a:hover{text-decoration:underline}.piece:first-child{grid-column:1/-1;background:#122f4a;color:white;position:relative;overflow:hidden;padding:36px}.piece:first-child p{color:#e1edf5;max-width:68%}.piece:first-child h3{font-size:32px;font-family:Georgia,SimSun,serif}.piece:first-child .links,.piece:first-child small,.piece:first-child a:hover{color:#a7e3e2}.piece:first-child:after{content:"";position:absolute;right:5%;top:8%;width:21%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(ellipse at 37% 30%,transparent 0 5px,#84d1d899 6px,transparent 7px 9px);transform:rotate(-25deg);pointer-events:none}.piece:first-child h3 a{color:white}.photo{width:min(100%,245px)}article{padding:44px 0}a:focus-visible{outline:3px solid #cf7328;outline-offset:3px}#extra[hidden]{display:none}
-@media(max-width:740px){.pieces{grid-template-columns:1fr}.piece,.piece:first-child{padding:22px}.piece:first-child p{max-width:none}.piece:first-child:after{display:none}.piece:first-child h3{font-size:25px}.photo{width:114px}article{padding:25px 0;display:grid;grid-template-columns:1fr 90px;gap:0;position:relative}article>div{grid-column:1/-1}.photo{position:absolute;right:0;top:22px;width:76px}h1{font-size:37px;margin:14px 0 24px}h1 span{font-size:21px}article small{font-size:10px;letter-spacing:.6px}nav{gap:10px;font-size:13px}header{gap:6px}.links{gap:10px 16px}}
-@media(max-width:390px){h1 span{display:block;margin:4px 0 0}.photo{top:38px}article small{letter-spacing:0}}
-@media(min-width:741px){.piece:nth-child(2){grid-column:1/-1}} 
-.bioRows>div{display:grid;grid-template-columns:23% 1fr;gap:12px;padding:19px 0;border-top:1px solid #ccd7df}.bioRows time,.honors h3{color:#185690}.bioRows p,.honors h3{margin:4px 0}.honors{display:grid;grid-template-columns:1.3fr 1fr;gap:20px}.honors>div{padding:24px;background:#edf3f7;border-radius:14px}.honors dt{font-weight:600;margin-top:12px}.honors dd{margin:0;color:#43565b}.honors li{margin:12px 0}.honors ul{padding-left:20px}.honors dl{margin-bottom:0}section h2{margin-top:6px}@media(max-width:740px){.bioRows>div,.honors{grid-template-columns:1fr;gap:5px}.honors{gap:12px}.bioRows time{font-size:14px}header{flex-wrap:wrap}nav{flex-wrap:wrap}.cta{padding:9px 13px}}
- .honors dd b{color:#185690;white-space:nowrap}.honors dt{margin-top:17px}.honors dd{margin-top:4px}.honors{align-items:start}.papers{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 20px 38px;color:#185690;font-size:15px}.papers a:hover{text-decoration:underline}#research summary{padding-bottom:10px}@media(max-width:520px){.papers{margin-left:0;font-size:14px}}</style>
-<header id="top"><b>CG.</b><nav><a href="#cv">简历</a><a href="#awards">获奖</a><a href="#projects">项目</a><a href="#research">研究</a><a href="https://github.com/caiwugu">GitHub ↗</a></nav></header>
-<main><article><div><small>SHANGHAITECH  /  MATHEMATICS</small>
-<h1>顾才武<span>Caiwu Gu</span></h1>
-<p>我在上海科技大学数学科学研究所攻读硕士，研究有限群表示与数论。我编写数学讲义，也开发 AI 工具，帮助研究者记录证明思路、寻找反例和审读论文。</p>
-<p class="school">上海科技大学是国家“双一流”建设高校，由中国科学院与上海市人民政府共同举办和建设。</p>
-<a class="cta" href="#projects">查看作品与下载 ↓</a>　 <a href="https://hexagonmath.org/users/user_efcf2de1-ace1-4d9e-8837-0e2bc50d708f">六边形主页 ↗</a></div>
-<img class="photo" src="portrait.jpg" alt="顾才武" width="750" height="1050"></article>
-<section id="cv"><h2>个人简历</h2>
+</style>
+</head>
+<body id="top"><a class="skip" href="#research">跳至数学研究</a>
+<header><div class="wrap bar"><a class="brand" href="#top"><svg class="sigil" aria-hidden="true" viewBox="-24 -24 48 48" fill="none" stroke="currentColor" stroke-width="1.65"><ellipse rx="9" ry="21" transform="rotate(0)"/><ellipse rx="9" ry="21" transform="rotate(20)"/><ellipse rx="9" ry="21" transform="rotate(40)"/><ellipse rx="9" ry="21" transform="rotate(60)"/><ellipse rx="9" ry="21" transform="rotate(80)"/><ellipse rx="9" ry="21" transform="rotate(100)"/><ellipse rx="9" ry="21" transform="rotate(120)"/><ellipse rx="9" ry="21" transform="rotate(140)"/><ellipse rx="9" ry="21" transform="rotate(160)"/></svg>Caiwu Gu</a><nav id="nav" aria-label="主导航"><a href="#top" aria-current="location">首页</a><a href="#research">数学研究</a><a href="#projects">精选项目</a><a href="#cv">个人简历</a><a href="#awards">获奖情况</a></nav><div class="tools"><a href="https://github.com/caiwugu" class="gh"><svg aria-hidden="true" class="icon git" viewBox="0 0 24 24"><path d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.57.11.78-.24.78-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.07 11.07 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.64 1.58.24 2.75.12 3.04.74.81 1.18 1.84 1.18 3.1 0 4.42-2.69 5.4-5.26 5.69.42.36.79 1.06.79 2.14v3.15c0 .31.21.67.8.55A11.5 11.5 0 0 0 12 .8Z"/></svg>GitHub<svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button id="theme" aria-label="切换深浅主题" title="切换深浅主题"><svg aria-hidden="true" class="icon moon" viewBox="0 0 24 24"><path d="M20.6 14.5A9 9 0 0 1 9.5 3.4a9 9 0 1 0 11.1 11.1Z"/></svg><svg aria-hidden="true" class="icon sun" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z"/></svg></button><button aria-expanded="false" aria-label="导航菜单" aria-controls="nav" id="menu"><svg aria-hidden="true" class="icon menu" viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></svg></button></div></div></header>
+<main>
+<div class="hero"><svg class="waves" viewBox="0 0 1100 460" preserveAspectRatio="none" fill="none" aria-hidden="true"><defs><linearGradient id="line"><stop stop-color="currentColor" stop-opacity="0"/><stop offset=".42" stop-color="currentColor" stop-opacity=".45"/><stop offset=".83" stop-color="currentColor" stop-opacity=".8"/><stop offset="1" stop-color="currentColor" stop-opacity=".24"/></linearGradient></defs><g stroke="url(#line)" stroke-width=".8"><path d="M0 340C310 560 450 -50 695 210S960 430 1150 115"/><path d="M0 345C310 558 450 -38 695 214S960 416 1150 121"/><path d="M0 350C310 556 450 -26 695 218S960 402 1150 127"/><path d="M0 355C310 554 450 -14 695 222S960 388 1150 133"/><path d="M0 360C310 552 450 -2 695 226S960 374 1150 139"/><path d="M0 365C310 550 450 10 695 230S960 360 1150 145"/><path d="M0 370C310 548 450 22 695 234S960 346 1150 151"/><path d="M0 375C310 546 450 34 695 238S960 332 1150 157"/><path d="M0 380C310 544 450 46 695 242S960 318 1150 163"/><path d="M0 385C310 542 450 58 695 246S960 304 1150 169"/><path d="M0 390C310 540 450 70 695 250S960 290 1150 175"/><path d="M0 395C310 538 450 82 695 254S960 276 1150 181"/><path d="M0 400C310 536 450 94 695 258S960 262 1150 187"/><path d="M0 405C310 534 450 106 695 262S960 248 1150 193"/><path d="M0 410C310 532 450 118 695 266S960 234 1150 199"/><path d="M0 415C310 530 450 130 695 270S960 220 1150 205"/><path d="M0 420C310 528 450 142 695 274S960 206 1150 211"/><path d="M0 425C310 526 450 154 695 278S960 192 1150 217"/><path d="M0 430C310 524 450 166 695 282S960 178 1150 223"/><path d="M0 435C310 522 450 178 695 286S960 164 1150 229"/><path d="M0 440C310 520 450 190 695 290S960 150 1150 235"/><path d="M0 445C310 518 450 202 695 294S960 136 1150 241"/><path d="M0 450C310 516 450 214 695 298S960 122 1150 247"/><path d="M0 455C310 514 450 226 695 302S960 108 1150 253"/><path d="M0 460C310 512 450 238 695 306S960 94 1150 259"/><path d="M0 465C310 510 450 250 695 310S960 80 1150 265"/><path d="M0 470C310 508 450 262 695 314S960 66 1150 271"/><path d="M0 475C310 506 450 274 695 318S960 52 1150 277"/><path d="M0 480C310 504 450 286 695 322S960 38 1150 283"/><path d="M0 485C310 502 450 298 695 326S960 24 1150 289"/><path d="M0 490C310 500 450 310 695 330S960 10 1150 295"/><path d="M0 495C310 498 450 322 695 334S960 -4 1150 301"/><path d="M0 500C310 496 450 334 695 338S960 -18 1150 307"/><path d="M0 505C310 494 450 346 695 342S960 -32 1150 313"/><path d="M0 510C310 492 450 358 695 346S960 -46 1150 319"/><path d="M0 515C310 490 450 370 695 350S960 -60 1150 325"/><path d="M0 520C310 488 450 382 695 354S960 -74 1150 331"/><path d="M0 525C310 486 450 394 695 358S960 -88 1150 337"/><path d="M0 530C310 484 450 406 695 362S960 -102 1150 343"/><path d="M0 535C310 482 450 418 695 366S960 -116 1150 349"/><path d="M0 540C310 480 450 430 695 370S960 -130 1150 355"/></g></svg><div class="wrap intro"><div class="copy"><div class="affil"><svg aria-hidden="true" class="icon school" viewBox="0 0 24 24"><path d="M2 8l10-5 10 5M3 9h18M5 12v6m5-6v6m4-6v6m5-6v6M2 21h20"/></svg>上海科技大学 <i></i> 数学科学研究所</div><h1>顾才武 <span>Caiwu Gu</span></h1><p>我是基础数学硕士研究生，研究有限群表示与数论。<br class="wide">我也编写数学讲义，探索如何用 AI 辅助证明与论文写作。</p><div class="actions"><a class="primary" href="#research">浏览研究<svg aria-hidden="true" class="icon down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a><a class="secondary" href="https://hexagonmath.org/users/user_efcf2de1-ace1-4d9e-8837-0e2bc50d708f"><svg aria-hidden="true" class="icon hex" viewBox="0 0 24 24"><path d="M12 2 21 7v10l-9 5-9-5V7Z M3 7l9 5 9-5m-9 5v10m0-20v10l9 5m-9-5-9 5"/></svg>六边形主页<svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div><div class="portrait"><div class="ring"></div><img src="portrait.jpg" fetchpriority="high" width="750" height="1050" alt="顾才武"></div></div></div>
+<section class="wrap" id="research"><div class="head"><h2>数学研究<em>Research</em></h2><a class="out" href="https://hexagonmath.org/users/user_efcf2de1-ace1-4d9e-8837-0e2bc50d708f">全部预印本<svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div><article class="paper"><svg class="plate plate0" viewBox="-78 -59 156 118" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.05"><ellipse rx="49" ry="25" transform="rotate(0)"/><ellipse rx="49" ry="25" transform="rotate(10)"/><ellipse rx="49" ry="25" transform="rotate(20)"/><ellipse rx="49" ry="25" transform="rotate(30)"/><ellipse rx="49" ry="25" transform="rotate(40)"/><ellipse rx="49" ry="25" transform="rotate(50)"/><ellipse rx="49" ry="25" transform="rotate(60)"/><ellipse rx="49" ry="25" transform="rotate(70)"/><ellipse rx="49" ry="25" transform="rotate(80)"/><ellipse rx="49" ry="25" transform="rotate(90)"/><ellipse rx="49" ry="25" transform="rotate(100)"/><ellipse rx="49" ry="25" transform="rotate(110)"/><ellipse rx="49" ry="25" transform="rotate(120)"/><ellipse rx="49" ry="25" transform="rotate(130)"/><ellipse rx="49" ry="25" transform="rotate(140)"/><ellipse rx="49" ry="25" transform="rotate(150)"/><ellipse rx="49" ry="25" transform="rotate(160)"/><ellipse rx="49" ry="25" transform="rotate(170)"/><circle cx="0" cy="0" r="3" fill="currentColor"/></g></svg><div><div class="meta"><span>表示论</span> <i></i> Hexagon 2612.00561v2</div><h3><a href="https://hexagonmath.org/2612.00561v2">有限域上 GL₂ 的尖点 Bessel 函数与平移正交性</a></h3><p>哪些尖点 Bessel 函数的不同加法平移彼此正交？借助有限 Fourier 变换，考察频谱的模与中心特征标之间的关系。</p></div><div class="paperlinks"><a class="pdf" aria-label="阅读有限域上 GL₂ 的尖点 Bessel 函数与平移正交性 PDF" href="https://hexagonmath.org/pdf/2612.00561v2"><svg aria-hidden="true" class="icon doc" viewBox="0 0 24 24"><path d="M5 2.5h9L19 8v13.5H5Z M13 3v6h5M8.5 13h7m-7 4h5"/></svg>PDF</a><a class="out" href="https://hexagonmath.org/2612.00561v2">文章页<svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></article>
+<article class="paper"><svg class="plate plate1" viewBox="-78 -59 156 118" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><g transform="scale(.79)"><path d="M-26 19h-36v-36h36M-26 19v48h48V19M-26 -17l36-48 48 36-36 48M-26 10h9v9"/><path d="M-26 19V-17L22 19Z" fill="currentColor" fill-opacity=".14"/><circle cx="-26" cy="19" r="3" fill="currentColor"/><circle cx="-26" cy="-17" r="3" fill="currentColor"/><circle cx="22" cy="19" r="3" fill="currentColor"/></g></g></svg><div><div class="meta"><span>数论</span> <i></i> Hexagon 2612.03352v1</div><h3><a href="https://hexagonmath.org/2612.03352v1">Jeśmanowicz 猜想与 AI 辅助证明</a></h3><p>给定本原勾股数 (a, b, c)，方程 aˣ + bʸ = cᶻ 是否只有正整数解 (2, 2, 2)？这份 AI 生成的证明草稿仍待逐步核验。</p></div><div class="paperlinks"><a class="pdf" aria-label="阅读Jeśmanowicz 猜想与 AI 辅助证明 PDF" href="https://hexagonmath.org/pdf/2612.03352v1"><svg aria-hidden="true" class="icon doc" viewBox="0 0 24 24"><path d="M5 2.5h9L19 8v13.5H5Z M13 3v6h5M8.5 13h7m-7 4h5"/></svg>PDF</a><a class="out" href="https://hexagonmath.org/2612.03352v1">文章页<svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></article>
+<article class="paper"><svg class="plate plate2" viewBox="-78 -59 156 118" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.05"><ellipse rx="11" ry="42" transform="rotate(-80)"/><ellipse rx="16" ry="39" transform="rotate(-66)"/><ellipse rx="21" ry="36" transform="rotate(-52)"/><ellipse rx="26" ry="33" transform="rotate(-38)"/><ellipse rx="31" ry="30" transform="rotate(-24)"/><ellipse rx="36" ry="27" transform="rotate(-10)"/><ellipse rx="41" ry="24" transform="rotate(4)"/><ellipse rx="46" ry="21" transform="rotate(18)"/><ellipse rx="51" ry="18" transform="rotate(32)"/><circle cx="0" cy="0" r="3" fill="currentColor"/></g></svg><div><div class="meta"><span>数论</span> <i></i> Hexagon 2612.03248v1</div><h3><a href="https://hexagonmath.org/2612.03248v1">Terai 与 Fujita 猜想的无穷多个反例</a></h3><p>这篇预印本讨论了如何为 Terai 与 Fujita 提出的猜想构造无穷多个反例。</p></div><div class="paperlinks"><a class="pdf" aria-label="阅读Terai 与 Fujita 猜想的无穷多个反例 PDF" href="https://hexagonmath.org/pdf/2612.03248v1"><svg aria-hidden="true" class="icon doc" viewBox="0 0 24 24"><path d="M5 2.5h9L19 8v13.5H5Z M13 3v6h5M8.5 13h7m-7 4h5"/></svg>PDF</a><a class="out" href="https://hexagonmath.org/2612.03248v1">文章页<svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></article></section>
+<section id="projects" class="wrap"><div class="head"><h2>精选项目<em>Projects</em></h2><a class="out" href="https://github.com/caiwugu?tab=repositories">全部仓库<svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div><div class="filter" aria-label="按类型查看项目" role="group"><button aria-pressed="true">全部</button><button aria-pressed="false">教材与讲义</button><button aria-pressed="false">AI 工具</button><button aria-pressed="false">论文模板</button></div>
+<div class="pieces"><article class="piece item0" data-kind="1"><div class="bookbox" aria-hidden="true"><div class="book"><b>算术张量<br>几何导论</b><svg viewBox="-48 -48 96 96" fill="none" stroke="currentColor" aria-hidden="true"><rect x="-29" y="-29" width="58" height="58" transform="rotate(0) translate(0 0)"/><rect x="-29" y="-29" width="58" height="58" transform="rotate(7) translate(0 0)"/><rect x="-29" y="-29" width="58" height="58" transform="rotate(14) translate(0 0)"/><rect x="-29" y="-29" width="58" height="58" transform="rotate(21) translate(0 0)"/><rect x="-29" y="-29" width="58" height="58" transform="rotate(28) translate(0 0)"/><rect x="-29" y="-29" width="58" height="58" transform="rotate(35) translate(0 0)"/><rect x="-29" y="-29" width="58" height="58" transform="rotate(42) translate(0 0)"/><rect x="-29" y="-29" width="58" height="58" transform="rotate(49) translate(0 0)"/><rect x="-29" y="-29" width="58" height="58" transform="rotate(56) translate(0 0)"/><rect x="-29" y="-29" width="58" height="58" transform="rotate(63) translate(0 0)"/><rect x="-29" y="-29" width="58" height="58" transform="rotate(70) translate(0 0)"/><rect x="-29" y="-29" width="58" height="58" transform="rotate(77) translate(0 0)"/><rect x="-29" y="-29" width="58" height="58" transform="rotate(84) translate(0 0)"/></svg><span>顾才武</span></div></div><div class="descr"><small>教材 · V5.1.48</small><h3><a href="https://github.com/caiwugu/arithmetic-tensor-geometry">算术张量几何导论</a></h3><p>从多重线性代数出发，沿着凸几何、信息论和算术高度之间的联系，追溯数学概念的来历。全书 1,160 页，AI 辅助编写，仍在校订。</p><div class="links"><a href="https://raw.githubusercontent.com/caiwugu/arithmetic-tensor-geometry/main/ATG-v5.1.48.pdf">阅读 PDF<svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://raw.githubusercontent.com/caiwugu/arithmetic-tensor-geometry/main/ATG-v5.1.48-source.zip">LaTeX 源码<svg aria-hidden="true" class="icon down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a><a href="https://github.com/caiwugu/arithmetic-tensor-geometry">GitHub<svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div></article>
+<article class="piece item1" data-kind="1"><div class="bookbox" aria-hidden="true"><div class="book"><b>线性代数<br>习题课讲义</b><svg viewBox="-48 -48 96 96" fill="none" stroke="currentColor" aria-hidden="true"><rect x="-29" y="-29" width="58" height="58" transform="rotate(0) translate(0 -6)"/><rect x="-29" y="-29" width="58" height="58" transform="rotate(4) translate(0 -5)"/><rect x="-29" y="-29" width="58" height="58" transform="rotate(8) translate(0 -4)"/><rect x="-29" y="-29" width="58" height="58" transform="rotate(12) translate(0 -3)"/><rect x="-29" y="-29" width="58" height="58" transform="rotate(16) translate(0 -2)"/><rect x="-29" y="-29" width="58" height="58" transform="rotate(20) translate(0 -1)"/><rect x="-29" y="-29" width="58" height="58" transform="rotate(24) translate(0 0)"/><rect x="-29" y="-29" width="58" height="58" transform="rotate(28) translate(0 1)"/><rect x="-29" y="-29" width="58" height="58" transform="rotate(32) translate(0 2)"/><rect x="-29" y="-29" width="58" height="58" transform="rotate(36) translate(0 3)"/><rect x="-29" y="-29" width="58" height="58" transform="rotate(40) translate(0 4)"/><rect x="-29" y="-29" width="58" height="58" transform="rotate(44) translate(0 5)"/><rect x="-29" y="-29" width="58" height="58" transform="rotate(48) translate(0 6)"/></svg><span>顾才武</span></div></div><div class="descr"><small>习题课 · LaTeX</small><h3><a href="https://github.com/caiwugu/linear-algebra-notes">线性代数习题课讲义</a></h3><p>六章讲义正文，附 TikZ 插图、附录和参考文献。解压后从「讲义正文.tex」开始阅读。</p><div class="links"><a href="https://raw.githubusercontent.com/caiwugu/linear-algebra-notes/main/linear-algebra-notes-source.zip">讲义源码<svg aria-hidden="true" class="icon down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a><a href="https://github.com/caiwugu/linear-algebra-notes">GitHub<svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div></article>
+<article class="piece item2" data-kind="2"><div class="descr"><small>AI 工具 · V1.3</small><h3><a href="https://github.com/caiwugu/math-research">数学研究 Skill</a></h3><p>把待证命题拆成可检验的问题，记录文献、证明尝试与反例。附研究记录模板和测试用例。</p><div class="links"><a href="https://raw.githubusercontent.com/caiwugu/math-research/main/math-research-v1.3.zip">完整工具包<svg aria-hidden="true" class="icon down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a><a href="https://github.com/caiwugu/math-research">GitHub<svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div></article>
+<article class="piece item3" data-kind="2"><div class="descr"><small>AI 工具 · V1.22</small><h3><a href="https://github.com/caiwugu/mathematical-paper-writing">数学论文写作 Skill</a></h3><p>审读英文数学论文，核对定理的量词、假设和证明依赖。提供主文件，未附专项指南。</p><div class="links"><a href="https://github.com/caiwugu/mathematical-paper-writing/blob/main/SKILL.md">阅读 SKILL.md<svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/caiwugu/mathematical-paper-writing">GitHub<svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div></article>
+<article class="piece item4" data-kind="3"><div class="descr"><small>本科 · LaTeX</small><h3><a href="https://github.com/caiwugu/ynnu-thesis-template">云南师范大学本科毕业论文模板</a></h3><p>包含论文封面、中英文摘要、章节示例、插图和参考文献，附 10 页示例 PDF。</p><div class="links"><a href="https://raw.githubusercontent.com/caiwugu/ynnu-thesis-template/main/YNNU-thesis-template.zip">下载本科模板<svg aria-hidden="true" class="icon down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a><a href="https://github.com/caiwugu/ynnu-thesis-template">GitHub<svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div></article>
+<article class="piece item5" data-kind="3"><div class="descr"><small>研究生 · LaTeX</small><h3><a href="https://github.com/caiwugu/ynnu-graduate-thesis-template">云南师范大学研究生毕业论文模板</a></h3><p>非官方参考版，附 12 页示例 PDF。第二章仅保留标题，方便填入正文。使用前请核对学院最新格式要求。</p><div class="links"><a href="https://raw.githubusercontent.com/caiwugu/ynnu-graduate-thesis-template/main/YNNU-graduate-template.zip">下载研究生模板<svg aria-hidden="true" class="icon down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a><a href="https://github.com/caiwugu/ynnu-graduate-thesis-template">GitHub<svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div></article>
+</div><div id="extra" hidden><h3>更多公开项目</h3><div id="repos"></div></div></section>
+<section id="cv" class="wrap"><div class="head"><h2>个人简历<em>Curriculum vitae</em></h2><button id="print"><svg aria-hidden="true" class="icon print" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 13h12v8H6ZM17 10h1"/></svg>打印简历</button></div>
 <div class="bioRows">
-<div><time>2025.09 — 至今</time><div><strong>上海科技大学 · 基础数学硕士在读</strong><p>数学科学研究所。研究有限群表示与数论，关注有限域上的 Bessel 函数及其加法平移的正交性。</p></div></div>
+<div><time>2025.09 — 至今</time><div><strong>上海科技大学 · 基础数学硕士在读</strong><p>数学科学研究所，研究方向为有限群表示与数论。上海科技大学是国家“双一流”建设高校，由中国科学院与上海市人民政府共同举办和建设。</p></div></div>
 <div><time>2021.09 — 2025.06</time><div><strong>云南师范大学 · 本科</strong><p>大一就读于统计学专业，专业排名第一。大二转入数学与应用数学专业，大三结束时在该专业 246 人中排名第 7。<br>本科绩点 3.7 / 4.0。曾任数学建模协会副社长、编程部部长。</p></div></div>
 <div><time>2024.09 — 2024.12</time><div><strong>云南师范大学附属中学 · 教育实习</strong><p>在校实习期间参与中学数学教学。另有初中数学辅导和线上数学答疑经历。</p></div></div>
 <div><time>研究与技能</time><div><strong>数学计算、写作与 AI 辅助研究</strong><p>使用 MATLAB 和 C++ 编程，用 GeoGebra 展示几何问题，用 LaTeX 编排论文与教材。围绕证明探索和论文审读，整理了两套可复用的 AI 工具。</p></div></div>
 </div></section>
-<section id="awards"><h2>获奖情况</h2><div class="honors">
+<section id="awards" class="wrap"><div class="head"><h2>获奖情况<em>Honors & awards</em></h2></div><div class="honors">
 <div><h3>学科竞赛</h3><dl>
 <dt>全国大学生数学竞赛</dt>
 <dd>第十六届 · 云南赛区数学 A 类 · <b>一等奖</b></dd>
@@ -41,17 +239,58 @@ body{background:#fafbf9;width:min(1060px,90%)}header b,h1 span,.row a,.lab a,#re
 <dd>2022 年（第八届）云南赛区选拔赛<br>本科生组 · <b>二等奖</b></dd>
 <dd>参赛作品《云南省制造业发展综合评价研究》</dd>
 <dt>第 37 届全国中学生物理竞赛</dt><dd>二等奖</dd></dl></div>
-<div><h3>奖学金与荣誉</h3><ul><li>国家励志奖学金</li><li>省政府励志奖学金</li><li>创新实践奖学金一等奖 2 次</li><li>专业素质奖 3 次</li></ul></div></div></section><section id="projects"><div class="row"><h2>精选项目</h2><a href="https://github.com/caiwugu?tab=repositories">全部仓库 ↗</a></div>
-<div class="pieces"><div class="piece"><small>教材 · V5.1.48</small><h3><a href="https://github.com/caiwugu/arithmetic-tensor-geometry">算术张量几何导论</a></h3><p>从多重线性代数出发，沿着凸几何、信息论和算术高度之间的联系，追溯数学概念的来历。全书 1,160 页，AI 辅助编写，仍在校订。</p><div class="links"><a href="https://raw.githubusercontent.com/caiwugu/arithmetic-tensor-geometry/main/ATG-v5.1.48.pdf">阅读 PDF ↗</a><a href="https://raw.githubusercontent.com/caiwugu/arithmetic-tensor-geometry/main/ATG-v5.1.48-source.zip">LaTeX 源码 ↓</a><a href="https://github.com/caiwugu/arithmetic-tensor-geometry">GitHub ↗</a></div></div><div class="piece"><small>习题课 · LaTeX</small><h3><a href="https://github.com/caiwugu/linear-algebra-notes">线性代数习题课讲义</a></h3><p>六章讲义正文，附 TikZ 插图、附录和参考文献。解压后从「讲义正文.tex」开始阅读。</p><div class="links"><a href="https://raw.githubusercontent.com/caiwugu/linear-algebra-notes/main/linear-algebra-notes-source.zip">讲义源码 ↓</a><a href="https://github.com/caiwugu/linear-algebra-notes">GitHub ↗</a></div></div><div class="piece"><small>AI 工具 · V1.3</small><h3><a href="https://github.com/caiwugu/math-research">数学研究 Skill</a></h3><p>把待证命题拆成可检验的问题，记录文献、证明尝试与反例。附研究记录模板和测试用例。</p><div class="links"><a href="https://raw.githubusercontent.com/caiwugu/math-research/main/math-research-v1.3.zip">完整工具包 ↓</a><a href="https://github.com/caiwugu/math-research">GitHub ↗</a></div></div><div class="piece"><small>AI 工具 · V1.22</small><h3><a href="https://github.com/caiwugu/mathematical-paper-writing">数学论文写作 Skill</a></h3><p>审读英文数学论文，核对定理的量词、假设和证明依赖。提供主文件，未附专项指南。</p><div class="links"><a href="https://github.com/caiwugu/mathematical-paper-writing/blob/main/SKILL.md">阅读 SKILL.md ↗</a><a href="https://github.com/caiwugu/mathematical-paper-writing">GitHub ↗</a></div></div><div class="piece"><small>本科 · LaTeX</small><h3><a href="https://github.com/caiwugu/ynnu-thesis-template">云南师范大学本科毕业论文模板</a></h3><p>包含论文封面、中英文摘要、章节示例、插图和参考文献，附 10 页示例 PDF。</p><div class="links"><a href="https://raw.githubusercontent.com/caiwugu/ynnu-thesis-template/main/YNNU-thesis-template.zip">下载本科模板 ↓</a><a href="https://github.com/caiwugu/ynnu-thesis-template">GitHub ↗</a></div></div><div class="piece"><small>研究生 · LaTeX</small><h3><a href="https://github.com/caiwugu/ynnu-graduate-thesis-template">云南师范大学研究生毕业论文模板</a></h3><p>非官方参考版，附 12 页示例 PDF。第二章仅保留标题，方便填入正文。使用前请核对学院最新格式要求。</p><div class="links"><a href="https://raw.githubusercontent.com/caiwugu/ynnu-graduate-thesis-template/main/YNNU-graduate-template.zip">下载研究生模板 ↓</a><a href="https://github.com/caiwugu/ynnu-graduate-thesis-template">GitHub ↗</a></div></div></div><div id="extra" hidden><h3>更多公开项目</h3><div id="repos"></div></div></section><section id="research"><h2>数学研究</h2>
-<details open><summary><i>01</i><strong>有限域上 GL₂ 的 Bessel 函数</strong></summary>
-<p>将一个函数沿有限域的加法群平移，什么时候不同平移量给出的函数两两正交？我从尖点表示对应的 Bessel 函数出发，用有限 Fourier 变换把这个问题转化为频谱的模是否恒定，再考察中心特征标带来的限制。</p></details><div class="papers"><a href="https://hexagonmath.org/2612.00561v2">六边形 · 2612.00561v2 ↗</a><a href="https://hexagonmath.org/pdf/2612.00561v2">阅读 PDF ↗</a></div>
-
-<details><summary><i>02</i><strong>Jeśmanowicz 猜想与 AI 辅助证明</strong></summary><p>给定本原勾股数 (a, b, c)，方程 aˣ + bʸ = cᶻ 是否只有正整数解 (2, 2, 2)？我尝试用 AI 生成证明草稿。草稿尚未完成逐步核验，结论仍待确认。</p></details><div class="papers"><a href="https://hexagonmath.org/2612.03352v1">六边形 · 2612.03352v1 ↗</a><a href="https://hexagonmath.org/pdf/2612.03352v1">阅读 PDF ↗</a></div><details><summary><i>03</i><strong>Terai 与 Fujita 猜想的无穷多个反例</strong></summary><p>这篇数论预印本讨论如何构造无穷多个反例。点击下方链接可查看摘要与全文。</p></details><div class="papers"><a href="https://hexagonmath.org/2612.03248v1">六边形 · 2612.03248v1 ↗</a><a href="https://hexagonmath.org/pdf/2612.03248v1">阅读 PDF ↗</a></div></section>
+<div><h3>奖学金与荣誉</h3><ul><li>国家励志奖学金</li><li>省政府励志奖学金</li><li>创新实践奖学金一等奖 2 次</li><li>专业素质奖 3 次</li></ul></div></div></section>
 </main>
-<footer>© Caiwu Gu <a id="profile" hidden>GitHub ↗</a><a href="#top">回到顶部 ↑</a></footer>
+<footer><div class="wrap"><a class="brand" href="#top"><svg class="sigil" aria-hidden="true" viewBox="-24 -24 48 48" fill="none" stroke="currentColor" stroke-width="1.65"><ellipse rx="9" ry="21" transform="rotate(0)"/><ellipse rx="9" ry="21" transform="rotate(20)"/><ellipse rx="9" ry="21" transform="rotate(40)"/><ellipse rx="9" ry="21" transform="rotate(60)"/><ellipse rx="9" ry="21" transform="rotate(80)"/><ellipse rx="9" ry="21" transform="rotate(100)"/><ellipse rx="9" ry="21" transform="rotate(120)"/><ellipse rx="9" ry="21" transform="rotate(140)"/><ellipse rx="9" ry="21" transform="rotate(160)"/></svg>Caiwu Gu</a><div><a class="out" href="https://github.com/caiwugu">GitHub<svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="out" href="https://hexagonmath.org/users/user_efcf2de1-ace1-4d9e-8837-0e2bc50d708f">六边形<svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="#top">回到顶部<svg aria-hidden="true" class="icon up" viewBox="0 0 24 24"><path d="M12 21V3M5 10l7-7 7 7"/></svg></a></div></div></footer>
 <script>
-const account=location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i);
-if(account){const link=document.querySelector('#profile');link.href='https://github.com/'+account[1];link.hidden=false}
+const root=document.documentElement;
+root.classList.add('js');
+const theme=document.getElementById('theme');
+function setTheme(dark){
+ root.dataset.theme=dark?'dark':'light';
+ const label=dark?'切换到浅色模式':'切换到深色模式';
+ theme.title=label;
+ theme.setAttribute('aria-label',label);
+}
+setTheme(root.dataset.theme==='dark');
+theme.addEventListener('click',()=>{
+ setTheme(root.dataset.theme!=='dark');
+ try{localStorage.setItem('theme',root.dataset.theme)}catch{}
+});
+const menu=document.getElementById('menu'),nav=document.getElementById('nav');
+function openMenu(value){
+ menu.setAttribute('aria-expanded',String(value));
+ nav.classList.toggle('open',value);
+}
+menu.addEventListener('click',()=>openMenu(!nav.classList.contains('open')));
+document.addEventListener('click',e=>{if(!menu.contains(e.target))openMenu(false)});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&nav.classList.contains('open')){openMenu(false);menu.focus()}
+});
+const anchors=Array.from(nav.querySelectorAll('a'));
+const sections=anchors.map(a=>document.querySelector(a.hash));
+let current=0;
+function markCurrent(){
+ let next=0;
+ const limit=document.querySelector('header').offsetHeight+Math.min(130,innerHeight*.18);
+ sections.forEach((s,i)=>{if(s.getBoundingClientRect().top<=limit)next=i});
+ if(scrollY+innerHeight>=root.scrollHeight-3)next=sections.length-1;
+ if(current===next)return;
+ anchors[current].removeAttribute('aria-current');
+ anchors[next].setAttribute('aria-current','location');
+ current=next;
+}
+window.addEventListener('scroll',markCurrent,{passive:true});
+window.addEventListener('resize',()=>{if(innerWidth>800)openMenu(false);markCurrent()});
+window.addEventListener('pageshow',markCurrent);
+const filters=document.querySelectorAll('.filter button');
+const projects=document.querySelectorAll('.piece');
+filters.forEach((btn,i)=>btn.addEventListener('click',()=>{
+ filters.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+ projects.forEach(p=>p.hidden=i!==0&&Number(p.dataset.kind)!==i);
+ markCurrent();
+}));
+document.getElementById('print').addEventListener('click',()=>window.print());
 
 async function listProjects(){
  const root=document.querySelector('#repos');
@@ -68,5 +307,5 @@ async function listProjects(){
  }));
  }catch{}
 }
-listProjects();
+if(location.protocol==="https:")listProjects();
 </script></html>
